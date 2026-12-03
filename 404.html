@@ -14,6 +14,16 @@
 <meta property="og:url" content="https://oknoniewieje.pl/404/">
 <meta property="og:image" content="https://oknoniewieje.pl/img/usluga-01-wymiana-uszczelek.webp">
 <meta name="theme-color" content="#0E1A22">
+<!-- Google tag (Google Ads AW-17819981345) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17819981345"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','AW-17819981345');
+/* Etykiety konwersji z Google Ads (Cele > Konwersje > szczegoly dzialania > fragment kodu "send_to": AW-17819981345/ETYKIETA) */
+window.ONW_CONV={form:'',tel:'',wa:''};
+window.onwConv=function(k){try{gtag('event',k==='form'?'generate_lead':'contact',{method:k});var l=window.ONW_CONV[k];if(l)gtag('event','conversion',{send_to:'AW-17819981345/'+l});}catch(e){}};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)window.onwConv('tel');else if(h.indexOf('wa.me/')>-1)window.onwConv('wa');},true);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
@@ -142,6 +152,24 @@ var acts={toggleMenu:function(){set({menu:!st.menu});},closeMenu:function(){set(
  toggleDock:function(){var o=st.promo&&st.dock;set({promo:!o,dock:!o,promoDone:true});},stop:function(){}};
 document.addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(t&&acts[t.dataset.act])acts[t.dataset.act]();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(st.modal)set({modal:false});else if(st.menu)set({menu:false});}});
+var W3F_KEY='e99cd7e8-fc5a-4640-8383-4827ec2f04c8';
+document.querySelectorAll('form.hform,form.bigform').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+ var m=f.querySelector('.fmsg');if(!m){m=document.createElement('p');m.className='fmsg';m.setAttribute('role','status');m.setAttribute('aria-live','polite');m.style.cssText='font-weight:700;margin-top:10px';f.appendChild(m);}
+ var b=f.querySelector('button[type="submit"]'),bt=b?b.textContent:'';
+ var fd=new FormData(f);
+ fd.append('access_key',W3F_KEY);
+ fd.append('subject','Nowa prośba o oddzwonienie – OknoNieWieje');
+ fd.append('from_name','Strona OknoNieWieje');
+ fd.append('strona',location.href);
+ if(b){b.disabled=true;b.textContent='Wysyłanie…';}
+ m.style.color='inherit';m.textContent='';
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:fd})
+  .then(function(r){return r.json();})
+  .then(function(j){if(!j||!j.success)throw new Error(j&&j.message);
+   f.reset();m.style.color='#1E8E4E';m.textContent='Dziękujemy! Zgłoszenie wysłane – oddzwonimy najszybciej, jak to możliwe.';if(window.onwConv)window.onwConv('form');})
+  .catch(function(){m.style.color='#A83C07';m.textContent='Nie udało się wysłać formularza. Zadzwoń: +48 579 289 539';})
+  .then(function(){if(b){b.disabled=false;b.textContent=bt;}});
+});});
 render();
 })();
 </script>
