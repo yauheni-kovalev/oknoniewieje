@@ -833,3 +833,7 @@ input,select,textarea{font-size:16px!important}
 @media (max-width:980px){.flinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.shgrid{grid-template-columns:1fr}.shimg{max-height:360px}}
 @media (max-width:520px){.flinks{grid-template-columns:1fr}}
+.shform{max-width:560px;margin-top:22px}
+.shform .hrow input{border:1px solid var(--line);background:#FFFFFF}
+.fbox{max-width:760px;background:var(--frost);border-radius:14px;padding:clamp(22px,4vw,40px)}
+.fbox .shform .hrow input{border-color:#FFFFFF}
